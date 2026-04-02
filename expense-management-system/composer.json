@@ -1,0 +1,8 @@
+{
+    "name": "codex/expense-management-system",
+    "description": "Simple PHP expense management system with role-based access and PHPMailer integration",
+    "require": {
+        "php": ">=8.0",
+        "phpmailer/phpmailer": "^7.0"
+    }
+}
