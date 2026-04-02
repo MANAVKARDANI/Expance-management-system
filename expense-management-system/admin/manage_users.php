@@ -105,5 +105,6 @@ $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </div>
 </div>
 <!-- Add simple Alpine/JS if needed for the footer scripts -->
+<?php require_once '../includes/validation_scripts.php'; ?>
 </body>
 </html>

@@ -30,5 +30,6 @@
 </footer>
 <!-- Alpine.js for interactive drop-downs/modals if needed -->
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<?php require_once 'validation_scripts.php'; ?>
 </body>
 </html>
