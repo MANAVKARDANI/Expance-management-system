@@ -18,33 +18,33 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $user = $stmt->fetch();
 
         if ($user) {
-            $token = bin2hex(random_bytes(32)); // Generate secure random token
+            $otp = sprintf("%06d", mt_rand(1, 999999)); // Generate 6-digit OTP
             
             // Delete any existing reset tokens
             $stmt = $dbh->prepare("DELETE FROM password_resets WHERE email = :email");
             $stmt->execute(['email' => $email]);
 
-            // Insert new token
+            // Insert new token (OTP)
             $stmt = $dbh->prepare("INSERT INTO password_resets (email, token) VALUES (:email, :token)");
-            $stmt->execute(['email' => $email, 'token' => $token]);
+            $stmt->execute(['email' => $email, 'token' => $otp]);
 
-            $reset_link = "http://" . $_SERVER['HTTP_HOST'] . "/Expance management system/expense-management-system/auth/reset_password.php?token=" . $token;
-
-            $subject = "Password Reset Request";
+            $subject = "Your Password Reset OTP";
             $body = "<h2>Hello " . htmlspecialchars($user['name']) . ",</h2>
-                     <p>We received a request to reset your password. Click the link below to set a new password:</p>
-                     <p><a href='$reset_link' style='padding: 10px 20px; background-color: #111827; color: white; text-decoration: none; border-radius: 5px; display: inline-block; margin: 10px 0;'>Reset Password</a></p>
-                     <p>If you did not request this, please ignore this email.</p>
-                     <br><small>If the button doesn't work, copy and paste this link: $reset_link</small>";
+                     <p>We received a request to reset your password.</p>
+                     <p>Your OTP for password reset is: <strong style='font-size: 24px; padding: 10px; background: #f3f4f6; display: inline-block; border-radius: 5px; letter-spacing: 2px;'>$otp</strong></p>
+                     <p>Please enter this OTP on the password reset page to create a new password.</p>
+                     <p>If you did not request this, please ignore this email.</p>";
 
             if (sendEmail($email, $subject, $body)) {
-                $success = "A password reset link has been sent to your email address.";
+                header("Location: reset_password.php?email=" . urlencode($email));
+                exit;
             } else {
                 $error = "Failed to send the email. Please try again later.";
             }
         } else {
             // Do not reveal if email exists or not strictly for security
-            $success = "If that email exists in our system, a password reset link has been sent.";
+            header("Location: reset_password.php?email=" . urlencode($email));
+            exit;
         }
     }
 }
